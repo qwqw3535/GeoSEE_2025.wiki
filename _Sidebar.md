@@ -1,28 +1,29 @@
 # GeoSEE Documentation
 
 ## Install
-- [[install/install|Overview]]
+- [[Overview|install/install]]
 <!-- - [[install/yaml|YAML]] -->
+## Statistics
+- [[Target Statistics|statistics/overview]]
+
 
 ## Preprocessing
-- [[preprocessing/location|Location files]]
-- [[preprocessing/nl|NL]]
+- [[Location files|preprocessing/location]]
+- [[NL|preprocessing/nl]]
 - Image
-  - [[preprocessing/image/Overview|Overview]]
-  - [[preprocessing/image/google-earth-engine|Google Earth Engine]]
-  - [[preprocessing/image/arcgis|ArcGIS]]
-- [[preprocessing/air|Air]]
-- [[preprocessing/poi|POI]]
-- [[preprocessing/airport-port|Airport/Port]]
-- [[preprocessing/pop|Population]]
+  - [[Overview|preprocessing/image/Overview]]
+  - [[Google Earth Engine|preprocessing/image/google-earth-engine]]
+  - [[ArcGIS|preprocessing/image/arcgis]]
+- [[Air|preprocessing/air]]
+- [[POI|preprocessing/poi]]
+- [[Airport/Port|preprocessing/airport-port]]
+- [[Population|preprocessing/pop]]
 
-## Statistics
-- [[statistics/overview|Target Statistics]]
 
 
 ## Inference
-- [[inference/module-selection|Module Selection]]
-- [[inference/extract-paragraph|Extract Paragraph]]
-- [[inference/llm-inference|LLM Inference]]
+- [[Module Selection|inference/module-selection]]
+- [[Extract Paragraph|inference/extract-paragraph]]
+- [[LLM Inference|inference/llm-inference]]
 
 
