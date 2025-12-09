@@ -2,11 +2,13 @@
 
 ## Install
 - [[install/install|Overview]]
-- [[install/yaml|YAML]]
+<!-- - [[install/yaml|YAML]] -->
 
 ## Preprocessing
+- [[preprocessing/location|Location files]]
 - [[preprocessing/nl|NL]]
 - Image
+  - [[preprocessing/image/Overview|Overview]]
   - [[preprocessing/image/google-earth-engine|Google Earth Engine]]
   - [[preprocessing/image/arcgis|ArcGIS]]
 - [[preprocessing/air|Air]]
@@ -15,18 +17,12 @@
 - [[preprocessing/pop|Population]]
 
 ## Statistics
-- [[statistics/grdp|GRDP]]
-- [[statistics/population|Population]]
-- [[statistics/elp|ELP]]
-- [[statistics/her|HER]]
+- [[statistics/overview|Target Statistics]]
+
 
 ## Inference
 - [[inference/module-selection|Module Selection]]
 - [[inference/extract-paragraph|Extract Paragraph]]
 - [[inference/llm-inference|LLM Inference]]
 
-## Result
-- [[result/v4-countries|v4 Countries]]
-- [[result/sk-nk|SK/NK]]
-- [[result/analysis|Analysis]]
-- [[result/tips|Tips]]
+
