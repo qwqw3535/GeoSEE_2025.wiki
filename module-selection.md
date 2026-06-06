@@ -41,23 +41,34 @@ This reduces the impact of noisy or inconsistent LLM outputs.
 
 ## 3. How to Run
 
-Use the notebook:
+Use either the compatibility script:
 
-- `1-ask_gpt_about_module_selection.ipynb`
+```bash
+python "1 - module_selection.py"
+```
+
+or the package CLI:
+
+```bash
+geosee select-modules \
+  --model gpt-5-mini \
+  --country "South Korea" \
+  --target GRDP \
+  --output selected_modules/KOR_16_GRDP_gpt-5-mini.json
+```
 
 Steps:
 
-1. Open the notebook.
+1. Check `config/local.ini`.
 2. Set the **target**:
    - Country (e.g., `KR`, `HU`, `PRK`, …)
    - Indicator (e.g., `GRDP`, `HER`, `ELP`, `population`, etc.)
 3. Configure the **LLM client & API keys**:
-   - Azure OpenAI
-   - Hugging Face
    - OpenAI API
-4. Run all cells in the notebook.
+   - Other providers can still be used through legacy/reference code as needed.
+4. Run the script or CLI command.
 
-The notebook will:
+The command will:
 
 - Prompt the LLM 10 times.
 - Collect and summarize the module selection results.
@@ -67,7 +78,8 @@ The notebook will:
 
 ## 4. API Keys and Clients
 
-The notebook is designed to work with multiple platforms:
+GeoSEE 2026's packaged path uses the OpenAI client by default. Legacy/reference
+code can still be adapted for multiple platforms:
 
 - **Azure OpenAI**
 - **Hugging Face**

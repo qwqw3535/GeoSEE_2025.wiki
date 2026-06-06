@@ -22,3 +22,6 @@
 - [[Module Selection|module-selection]]
 - [[Extract Paragraph|extract-paragraph]]
 - [[LLM Inference|llm-inference]]
+
+## Legacy
+- [[GeoSEE 2025 Wiki|Legacy-2025]]

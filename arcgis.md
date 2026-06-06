@@ -17,7 +17,8 @@ If you have an **ArcGIS license / API key**, you can easily download **zl16 (~2.
 Before downloading imagery, you typically want standardized **ADM2 geometries** derived from ArcGIS:
 
 1. Open the configuration for the preprocessing pipeline.
-2. In `0-preprocess.py`, set:
+2. In `config/local.ini`, check the `[arcgis]` and `[path]` settings. In older
+   reference workflows, these were controlled by flags such as:
 
    - `create_geometry = True`
    - `area_dict = True`
@@ -25,7 +26,7 @@ Before downloading imagery, you typically want standardized **ADM2 geometries** 
 3. Run:
 
    ```bash
-   python 0-preprocess.py
+   python "0 - preprocessing.py"
    ```
 
 This step will:
@@ -40,14 +41,15 @@ This step will:
 
 Once the ADM2 geometries are prepared, you can trigger **zl16 imagery downloads**:
 
-1. In the same `0-preprocess.py` (or related config), set:
+1. In the same config/workflow, enable image creation. In older reference
+   workflows this was controlled by:
 
    - `create_image = True`
 
 2. Run again:
 
    ```bash
-   python 0-preprocess.py
+   python "0 - preprocessing.py"
    ```
 
 This will:
@@ -66,7 +68,7 @@ This will:
 
 To use this module, you must provide a valid **ArcGIS API key**.
 
-- The key is stored in the **config file** (e.g., a YAML or JSON config used by `0-preprocess.py`).
+- The key is stored in the **config file** (`config/local.ini` in GeoSEE 2026).
 - Set the ArcGIS API key field, for example:
 
   ```yaml
@@ -85,8 +87,8 @@ To use this module, you must provide a valid **ArcGIS API key**.
 ## 5. Summary
 
 - **Step 1:** Prepare ADM2 geometries
-  - `create_geometry = True`, `area_dict = True` → run `0-preprocess.py`
+  - configure `config/local.ini` → run `python "0 - preprocessing.py"`
 - **Step 2:** Download imagery
-  - `create_image = True` → run `0-preprocess.py` again
+  - enable image creation in the relevant preprocessing workflow → run `python "0 - preprocessing.py"` again
 - **Result:**  
   - **zl16 imagery (~2.5 m)** downloaded and organized into **ADM2-level folders**, ready for further preprocessing and integration with the GeoSEE pipeline.

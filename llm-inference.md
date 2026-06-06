@@ -2,25 +2,28 @@
 
 The final stage of GeoSEE is **LLM inference**, where the model predicts the target socio-economic indicators (GRDP, HER, ELP, Population, etc.) from the **natural-language paragraphs** produced in the previous step.
 
-Currently, the repository contains:
+GeoSEE 2026 contains a unified inference entry point:
 
-- `3-inference_kor.py` — inference pipeline for South Korea  
-- `3-inference_prk.py` — inference pipeline for North Korea  
+- `3 - inference.py` — compatibility script
+- `geosee infer` — package CLI
 
-These scripts can be **adapted for any country** by modifying only a few components (e.g., ccode, file paths, config settings).
+The older country-specific/reference code is kept under `legacy_reference/` when
+you need to compare behavior or recover old experiments.
 
 ---
 
 ## 1. How the Inference Script Works
 
-Each inference script (`inference_kor.py`, `inference_prk.py`) accepts the following **arguments**:
+The inference command accepts the following **arguments**:
 
-- `ccode` — country code (KR, PRK, HU, PL, …)
-- `target_var` — the socio-economic indicator to predict
-- `model` — LLM name (HuggingFace / Azure / OpenAI)
-- `timeline` — year or time range
-- `csv` — paragraph file generated from Step 2  
-- `label_csv` — ground-truth statistics for evaluation
+- `--ccode` — country code override (KR, PRK, HU, PL, …)
+- `--target-var` — the socio-economic indicator to predict
+- `--model` — LLM name
+- `--year` — year override
+- `--paragraphs` — paragraph file generated from Step 2
+- `--labels` — ground-truth statistics for evaluation
+- `--output-dir` — output directory
+- `--shots`, `--targets`, `--iter-num` — inference sampling/runtime controls
 
 ### **Output Files**
 
@@ -53,13 +56,20 @@ Just provide the correct API key and initialize the client in the code.
 Example (schematic):
 
 ```bash
-python 3-inference_kor.py \
-  --ccode KR \
-  --target_var GRDP \
-  --model gpt-4o-mini \
-  --timeline 2020 \
-  --csv paragraphs_kr_grdp_2020.csv \
-  --label_csv kr_grdp_labels_2020.csv
+geosee --config config/local.ini infer \
+  --ccode KOR_16 \
+  --target-var GRDP \
+  --model gpt-5-mini \
+  --year 2021 \
+  --paragraphs extracted_paragraphs/KOR_16_gpt-5-mini_GRDP_2021_paragraph_output.csv \
+  --labels data/label/KOR_GRDP_2021.csv \
+  --output-dir results_run/KOR_16_GRDP_2021_gpt-5-mini
+```
+
+The compatibility script uses the same defaults:
+
+```bash
+python "3 - inference.py"
 ```
 
 ---
@@ -136,7 +146,7 @@ Example workflow:
 
 ```bash
 tmux new -s geosee_inference
-python 3-inference_prk.py ...
+geosee --config config/local.ini infer ...
 ```
 
 Close terminal safely, reconnect later, and check progress with:
@@ -151,7 +161,7 @@ tmux attach -t geosee_inference
 
 | Component | Description |
 |----------|-------------|
-| Scripts | `3-inference_kor.py`, `3-inference_prk.py` → adaptable for any country |
+| Scripts | `3 - inference.py` or `geosee infer` |
 | Inputs | country, target_var, paragraphs CSV, ground-truth CSV |
 | Outputs | COT logs, predictions, plots, evaluation CSV |
 | Iterations | Default: 3 (averaged metrics) |

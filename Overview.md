@@ -44,7 +44,7 @@ The **segmentation module** is implemented as the **landcover ratio** system in 
 If the `image_dir` is set correctly, simply run:
 
 ```bash
-python extract_paragraph.py
+python "2 - extract_paragraph.py"
 ```
 
 The system will automatically:

@@ -90,9 +90,9 @@ For **North Korea**, POI data comes from **NGII (National Geographic Information
 - Each row corresponds to a specific POI within ADM2 boundaries.
 - The goal is often to **preserve the POI names**, not just counts.
 
-The main script for the North Korea POI pipeline is:
+The legacy/reference script for the North Korea POI pipeline is:
 
-- `modules/create_poi_prk.py`
+- `legacy_reference/create_poi_prk.py`
 
 ### 4.1. Data Requirements
 
@@ -101,7 +101,7 @@ The main script for the North Korea POI pipeline is:
   - Coordinates or geometry that can be mapped to ADM2.
   - POI **names** and (ideally) some category information.
 
-`create_poi_prk.py` processes this CSV into a proxy format, typically producing:
+`legacy_reference/create_poi_prk.py` processes this CSV into a proxy format, typically producing:
 
 - `area_id`
 - `ADM0`, `ADM1`, `ADM2`
@@ -127,7 +127,7 @@ The final proxy emphasizes **textual POI names** within each ADM2, which can be 
 
 - **North Korea: NGII-based POIs**
   - Uses CSV from NGII.
-  - Implemented in `modules/create_poi_prk.py`.
+  - Implemented in `legacy_reference/create_poi_prk.py`.
   - Output: POI names and/or counts per ADM2.
 
 All POI outputs are designed to be merged with other GeoSEE proxies using `area_id` (and `year` when applicable).

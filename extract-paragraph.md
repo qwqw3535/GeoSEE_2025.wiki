@@ -31,7 +31,7 @@ These paragraphs are stored in a format that can be directly passed to the LLM i
 ---
 
 ## 2. Preprocessing Requirements
-- Modules like **NL**, **address**, **area** will be calculated during running of `2-extract_paragraph_llm.py`.
+- Modules like **NL**, **address**, **area** will be calculated while running `2 - extract_paragraph.py` or `geosee extract-paragraph`.
 - Modules like **POI** and **air** must already be computed and saved into the `proxy` directory as **CSV or JSON** files.
 > If these preprocessed proxy files are missing, `extract_paragraph` will not be able to build complete descriptions.
 
@@ -41,27 +41,18 @@ These paragraphs are stored in a format that can be directly passed to the LLM i
 
 ## 3. How to Run
 
-Use the script:
-
-- `2-extract_paragraph_llm.py`
-
-Run it from the command line with the appropriate arguments:
-
-- GPU to use
-- `countrycode`
-- `target variable`
-- The same **LLM** used during **module selection**
-- `config_path` (path to the `.ini` configuration file)
-
-Example (schematic):
+Use either the compatibility script:
 
 ```bash
-python 2-extract_paragraph_llm.py \
-  --gpu 0 \
-  --ccode KOR \
-  --var GRDP \
-  --llm your_llm \
-  --config_path config/kr_grdp.ini
+python "2 - extract_paragraph.py"
+```
+
+or the package CLI:
+
+```bash
+geosee --config config/local.ini extract-paragraph \
+  --selection selected_modules/KOR_16_GRDP_gpt-5-mini.json \
+  --output extracted_paragraphs/KOR_16_gpt-5-mini_GRDP_2021_paragraph_output.csv
 ```
 
 The script will:
@@ -72,6 +63,9 @@ The script will:
 4. Save the final paragraphs for later use in the inference step.
 
 ---
+
+If `--selection` or `--output` is omitted, GeoSEE 2026 derives defaults from
+`config/local.ini`, including `arcgis.ccode` and `arcgis.timeline`.
 
 ## 4. Configuration Files (`config/*.ini`)
 
@@ -90,7 +84,10 @@ These config files are stored in the `config` folder.
 
 ### Key Notes
 
-- The script **loads the config file repeatedly** inside internal loops (sub-loops).
+- Use `config/local.ini` for machine-specific keys and paths.
+- `config/example.ini` is the checked-in template.
+- Older per-task config files can still be used with `--config`.
+- Some legacy/reference scripts load the config file repeatedly inside internal loops.
 - If you:
   - Start `extract_paragraph` once, and then  
   - Modify the config while it is still running,  
@@ -105,7 +102,7 @@ When running `extract_paragraph` **in parallel** (e.g., multiple countries or mu
 - **Do NOT** share a single config file across all processes.
 - Instead:
   - Create **separate config files** (e.g., `kr_grdp.ini`, `kr_her.ini`, `hu_grdp.ini`, …).
-  - Start each parallel job with its own `--config_path`.
+  - Start each parallel job with its own `--config`.
 
 This avoids:
 
